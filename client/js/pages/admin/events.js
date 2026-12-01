@@ -6,10 +6,13 @@ import { getMe } from '../../core/store.js';
 
 export function render({ query = {} } = {}) {
   const me = getMe();
+  const isForms = query._hash === 'forms';
   return adminShell({
-    title: 'Calendar, Forms & Resources',
-    subtitle: 'Manage events, forms, manual, and membership resources',
-    active: '/admin/events',
+    title: isForms ? 'Forms & Resources' : 'Calendar of Activities',
+    subtitle: isForms
+      ? 'Forms, manuals, and resources available to students'
+      : 'Events and activities shown on the calendar',
+    active: isForms ? '/admin/events#forms' : '/admin/events',
     unreadCount: me ? me.unreadCount || 0 : 0,
     user: me ? me.user : null,
     content: `<div id="admin-events-page">${loadingState('Loading calendar and resources…')}</div>`
@@ -20,6 +23,8 @@ export async function mount({ query = {} } = {}) {
   const container = document.getElementById('admin-events-page');
   if (!container) return;
 
+  const activeTab = query._hash === 'forms' ? 'forms' : 'calendar';
+
   try {
     const [eventResponse, resourceResponse] = await Promise.all([
       api.get('/admin/events'),
@@ -29,60 +34,70 @@ export async function mount({ query = {} } = {}) {
     const resources = Array.isArray(resourceResponse.data) ? resourceResponse.data : [];
 
     container.innerHTML = `
-      <div class="dash-columns">
-        <section class="card" id="events-section">
-          <div class="card__header">
-            <div><h2>Calendar of Activities</h2><p>${events.length} event(s)</p></div>
-            <button class="btn btn--primary btn--sm" id="add-event" type="button">${icon('plus', 15)} Add event</button>
-          </div>
-          ${events.length === 0
-            ? emptyState('No events', 'Add an event to populate the calendar.', 'calendar')
-            : `<div class="admin-event-list">${events.map((event) => `
-                <div class="admin-event">
-                  <div class="admin-event__date">${formatDate(event.startAt, true)}</div>
-                  <div><strong>${escapeHtml(event.title)}</strong><p>${escapeHtml(event.location || 'No location')}</p></div>
-                  <div class="table-actions">
-                    <button class="icon-btn" data-edit-event="${event.id}" title="Edit" type="button">${icon('edit', 16)}</button>
-                    <button class="icon-btn" data-delete-event="${event.id}" title="Remove" type="button">${icon('trash', 16)}</button>
-                  </div>
-                </div>`).join('')}</div>`}
-        </section>
+      <nav class="admin-tabs" aria-label="Calendar and forms">
+        <a class="admin-tab ${activeTab === 'calendar' ? 'is-active' : ''}" href="/admin/events" data-link ${activeTab === 'calendar' ? 'aria-current="page"' : ''}>
+          ${icon('calendar', 17)}<span>Calendar of Activities</span>
+        </a>
+        <a class="admin-tab ${activeTab === 'forms' ? 'is-active' : ''}" href="/admin/events#forms" data-link ${activeTab === 'forms' ? 'aria-current="page"' : ''}>
+          ${icon('forms', 17)}<span>Forms & Resources</span>
+        </a>
+      </nav>
+      ${activeTab === 'forms' ? formsPanel(resources) : calendarPanel(events)}`;
 
-        <section class="card" id="forms-section">
-          <div class="card__header">
-            <div><h2>Forms & Resources</h2><p>Documents available to students</p></div>
-            <button class="btn btn--primary btn--sm" id="add-resource" type="button">${icon('plus', 15)} Add resource</button>
-          </div>
-          ${resources.length === 0
-            ? emptyState('No resources', 'Seed the database to load default forms.', 'forms')
-            : `<div class="table-wrap"><table class="table">
-                <thead><tr><th>Title</th><th>Kind</th><th>Status</th><th>Action</th></tr></thead>
-                <tbody>${resources.map((resource) => `
-                  <tr>
-                    <td>${escapeHtml(resource.title)}</td>
-                    <td>${escapeHtml(resource.kind)}</td>
-                    <td>${resource.isActive ? '<span class="badge badge--success">Active</span>' : '<span class="badge badge--neutral">Inactive</span>'}</td>
-                    <td><div class="table-actions">
-                      <button class="icon-btn" data-edit-resource="${resource.id}" title="Edit" type="button">${icon('edit', 16)}</button>
-                      <button class="icon-btn" data-delete-resource="${resource.id}" title="Remove" type="button">${icon('trash', 16)}</button>
-                    </div></td>
-                  </tr>`).join('')}</tbody>
-              </table></div>`}
-        </section>
-      </div>`;
-
-    bindEvents(events, resources, container);
-    if (query._hash === 'forms') {
-      const forms = document.getElementById('forms-section');
-      if (forms) forms.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    bindEvents(events, resources, container, activeTab);
   } catch (error) {
     container.innerHTML = emptyState('Unable to load resources', error.message, 'alert');
     toast(error.message, 'error');
   }
 }
 
-function bindEvents(events, resources, container) {
+function calendarPanel(events) {
+  return `<section class="card" id="events-section">
+      <div class="card__header">
+        <div><h2>Calendar of Activities</h2><p>${events.length} event(s)</p></div>
+        <button class="btn btn--primary btn--sm" id="add-event" type="button">${icon('plus', 15)} Add event</button>
+      </div>
+      ${events.length === 0
+        ? emptyState('No events', 'Add an event to populate the calendar.', 'calendar')
+        : `<div class="admin-event-list">${events.map((event) => `
+            <div class="admin-event">
+              <div class="admin-event__date">${formatDate(event.startAt, true)}</div>
+              <div><strong>${escapeHtml(event.title)}</strong><p>${escapeHtml(event.location || 'No location')}</p></div>
+              <div class="table-actions">
+                <button class="icon-btn" data-edit-event="${event.id}" title="Edit" type="button">${icon('edit', 16)}</button>
+                <button class="icon-btn" data-delete-event="${event.id}" title="Remove" type="button">${icon('trash', 16)}</button>
+              </div>
+            </div>`).join('')}</div>`}
+    </section>`;
+}
+
+function formsPanel(resources) {
+  return `<section class="card" id="forms-section">
+      <div class="card__header">
+        <div><h2>Forms & Resources</h2><p>Documents available to students</p></div>
+        <button class="btn btn--primary btn--sm" id="add-resource" type="button">${icon('plus', 15)} Add resource</button>
+      </div>
+      ${resources.length === 0
+        ? emptyState('No resources', 'Seed the database to load default forms.', 'forms')
+        : `<div class="table-wrap"><table class="table">
+            <thead><tr><th>Title</th><th>Kind</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>${resources.map((resource) => `
+              <tr>
+                <td>${escapeHtml(resource.title)}</td>
+                <td>${escapeHtml(resource.kind)}</td>
+                <td>${resource.isActive ? '<span class="badge badge--success">Active</span>' : '<span class="badge badge--neutral">Inactive</span>'}</td>
+                <td><div class="table-actions">
+                  <button class="icon-btn" data-edit-resource="${resource.id}" title="Edit" type="button">${icon('edit', 16)}</button>
+                  <button class="icon-btn" data-delete-resource="${resource.id}" title="Remove" type="button">${icon('trash', 16)}</button>
+                </div></td>
+              </tr>`).join('')}</tbody>
+          </table></div>`}
+    </section>`;
+}
+
+function bindEvents(events, resources, container, activeTab) {
+  const refresh = () => mount({ query: activeTab === 'forms' ? { _hash: 'forms' } : {} });
+
   const addEvent = document.getElementById('add-event');
   if (addEvent) addEvent.addEventListener('click', () => eventModal(null, container));
 
@@ -100,7 +115,7 @@ function bindEvents(events, resources, container) {
       try {
         await api.del(`/admin/events/${button.dataset.deleteEvent}`);
         toast('Event removed.');
-        await mount({ query: {} });
+        await refresh();
       } catch (error) { toast(error.message, 'error'); }
     });
   });
@@ -122,7 +137,7 @@ function bindEvents(events, resources, container) {
       try {
         await api.del(`/admin/resources/${button.dataset.deleteResource}`);
         toast('Resource removed.');
-        await mount({ query: {} });
+        await refresh();
       } catch (error) { toast(error.message, 'error'); }
     });
   });
@@ -158,7 +173,7 @@ function eventModal(event, container) {
       else await api.post('/admin/events', payload);
       instance.close();
       toast(event ? 'Event updated.' : 'Event created.');
-      await mount({ query: {} });
+      await mount({ query: window.location.hash === '#forms' ? { _hash: 'forms' } : {} });
     } catch (error) { toast(error.message, 'error'); }
   });
 }
@@ -192,7 +207,7 @@ function resourceModal(resource, container) {
       else await api.post('/admin/resources', payload);
       instance.close();
       toast(resource ? 'Resource updated.' : 'Resource created.');
-      await mount({ query: {} });
+      await mount({ query: window.location.hash === '#forms' ? { _hash: 'forms' } : {} });
     } catch (error) { toast(error.message, 'error'); }
   });
 }

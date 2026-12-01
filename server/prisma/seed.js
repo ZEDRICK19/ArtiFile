@@ -48,14 +48,16 @@ const REQUIREMENTS = [
 ];
 
 const FORMS = [
-  ['audition_criteria', 'Audition Criteria for the Selection of Culture and Arts Performers Form'],
-  ['pathfit_exemption', 'PathFIT Exemption Form'],
-  ['pathfit_certification', 'Certification for Expanded PathFIT Course Exemption'],
-  ['stipend_application', 'Application for Stipend Form'],
-  ['property_borrowing', 'Culture and Arts Property Borrowing Form'],
-  ['presentation_request', 'Request for Culture and Arts Presentation/Intermission Form'],
-  ['trainer_evaluation', "Trainer's Evaluation Form"],
-  ['audience_evaluation', 'Audience Evaluation Form']
+  ['audition_criteria', 'Audition Criteria for the Selection of Culture and Arts Performers Form', '1. Audition Criteria for the Selection of Culture and Arts Performers.doc'],
+  ['pathfit_exemption', 'PathFIT Exemption Form', '2. PathFIT Exemption Form.docx'],
+  ['pathfit_certification', 'Certification for Expanded PathFIT Course Exemption', '3. Certification for Expanded PathFIT Course Exemption.docx'],
+  ['stipend_application', 'Application for Stipend Form', '4. Application for Stipend Form.docx'],
+  ['property_borrowing', 'Culture and Arts Property Borrowing Form', '5. Culture and Arts Property Borrowing Form.doc'],
+  ['presentation_request', 'Request for Culture and Arts Presentation/Intermission Form', '6. Request for Culture and Arts Presentation, Intermission.doc'],
+  ['trainer_evaluation', "Trainer's Evaluation Form", '7. Trainer Evaluation Form.doc'],
+  ['audience_evaluation', 'Audience Evaluation Form', '8. Audience Evaluation.doc'],
+  ['performer_profile_form', "Performer's Profile Form", "9. Performer's Profile Form.doc"],
+  ['parent_consent_waiver', "Parent's Guardian's Consent Form (Waiver)", "10. PARENT'S GUARDIAN'S CONSENT FORM (WAIVER).docx"]
 ];
 
 async function main() {
@@ -119,15 +121,19 @@ async function main() {
     where: { key: 'oca_manual' },
     update: {
       kind: 'MANUAL',
-      title: 'OCA File',
+      title: 'Culture and Arts Manual',
       description: 'Culture and Arts Manual of the Office of Culture and Arts.',
+      fileName: 'CULTURE AND ARTS MANUAL.pdf',
+      externalUrl: `/assets/manual/${encodeURIComponent('CULTURE AND ARTS MANUAL.pdf')}`,
       sortOrder: 1
     },
     create: {
       key: 'oca_manual',
       kind: 'MANUAL',
-      title: 'OCA File',
+      title: 'Culture and Arts Manual',
       description: 'Culture and Arts Manual of the Office of Culture and Arts.',
+      fileName: 'CULTURE AND ARTS MANUAL.pdf',
+      externalUrl: `/assets/manual/${encodeURIComponent('CULTURE AND ARTS MANUAL.pdf')}`,
       sortOrder: 1
     }
   });
@@ -150,11 +156,12 @@ async function main() {
   });
 
   let order = 1;
-  for (const [key, title] of FORMS) {
+  for (const [key, title, fileName] of FORMS) {
+    const externalUrl = `/assets/forms/${encodeURIComponent(fileName)}`;
     await prisma.resource.upsert({
       where: { key },
-      update: { kind: 'FORM', title, sortOrder: order },
-      create: { key, kind: 'FORM', title, sortOrder: order }
+      update: { kind: 'FORM', title, fileName, externalUrl, sortOrder: order },
+      create: { key, kind: 'FORM', title, fileName, externalUrl, sortOrder: order }
     });
     order += 1;
   }

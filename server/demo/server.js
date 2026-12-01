@@ -139,10 +139,18 @@ const events = [
 ];
 
 const resources = [
-  { id: 'res1', key: 'audition_criteria', kind: 'FORM', title: 'Audition Criteria Form', description: 'Criteria for selection of culture and arts performers.', externalUrl: '', fileName: '', sortOrder: 1, isActive: true },
-  { id: 'res2', key: 'pathfit_exemption', kind: 'FORM', title: 'PathFIT Exemption Form', description: 'Request for expanded PathFIT course exemption.', externalUrl: '', fileName: '', sortOrder: 2, isActive: true },
-  { id: 'res3', key: 'culture_manual', kind: 'MANUAL', title: 'Culture and Arts Manual', description: 'Office policies and performer guidelines.', externalUrl: '', fileName: '', sortOrder: 1, isActive: true },
-  { id: 'res4', key: 'membership_cert', kind: 'CERTIFICATE', title: 'Certificate of Membership', description: 'Sample certificate template.', externalUrl: '', fileName: '', sortOrder: 1, isActive: true }
+  { id: 'res1', key: 'audition_criteria', kind: 'FORM', title: 'Audition Criteria for the Selection of Culture and Arts Performers Form', description: 'Criteria for selection of culture and arts performers.', externalUrl: '/assets/forms/1. Audition Criteria for the Selection of Culture and Arts Performers.doc', fileName: '1. Audition Criteria for the Selection of Culture and Arts Performers.doc', sortOrder: 1, isActive: true },
+  { id: 'res2', key: 'pathfit_exemption', kind: 'FORM', title: 'PathFIT Exemption Form', description: 'Request for expanded PathFIT course exemption.', externalUrl: '/assets/forms/2. PathFIT Exemption Form.docx', fileName: '2. PathFIT Exemption Form.docx', sortOrder: 2, isActive: true },
+  { id: 'res3', key: 'pathfit_certification', kind: 'FORM', title: 'Certification for Expanded PathFIT Course Exemption', description: 'Certification supporting an expanded PathFIT course exemption.', externalUrl: '/assets/forms/3. Certification for Expanded PathFIT Course Exemption.docx', fileName: '3. Certification for Expanded PathFIT Course Exemption.docx', sortOrder: 3, isActive: true },
+  { id: 'res4', key: 'stipend_application', kind: 'FORM', title: 'Application for Stipend Form', description: 'Application form for the culture and arts stipend.', externalUrl: '/assets/forms/4. Application for Stipend Form.docx', fileName: '4. Application for Stipend Form.docx', sortOrder: 4, isActive: true },
+  { id: 'res5', key: 'property_borrowing', kind: 'FORM', title: 'Culture and Arts Property Borrowing Form', description: 'Request form for borrowing culture and arts property.', externalUrl: '/assets/forms/5. Culture and Arts Property Borrowing Form.doc', fileName: '5. Culture and Arts Property Borrowing Form.doc', sortOrder: 5, isActive: true },
+  { id: 'res6', key: 'presentation_request', kind: 'FORM', title: 'Request for Culture and Arts Presentation/Intermission Form', description: 'Request form for a culture and arts presentation or intermission number.', externalUrl: '/assets/forms/6. Request for Culture and Arts Presentation, Intermission.doc', fileName: '6. Request for Culture and Arts Presentation, Intermission.doc', sortOrder: 6, isActive: true },
+  { id: 'res7', key: 'trainer_evaluation', kind: 'FORM', title: "Trainer's Evaluation Form", description: 'Evaluation form accomplished by the trainer.', externalUrl: '/assets/forms/7. Trainer Evaluation Form.doc', fileName: '7. Trainer Evaluation Form.doc', sortOrder: 7, isActive: true },
+  { id: 'res8', key: 'audience_evaluation', kind: 'FORM', title: 'Audience Evaluation Form', description: 'Evaluation form accomplished by the audience.', externalUrl: '/assets/forms/8. Audience Evaluation.doc', fileName: '8. Audience Evaluation.doc', sortOrder: 8, isActive: true },
+  { id: 'res9', key: 'performer_profile_form', kind: 'FORM', title: "Performer's Profile Form", description: "Profile form for accepted culture and arts performers.", externalUrl: "/assets/forms/9. Performer's Profile Form.doc", fileName: "9. Performer's Profile Form.doc", sortOrder: 9, isActive: true },
+  { id: 'res10', key: 'parent_consent_waiver', kind: 'FORM', title: "Parent's Guardian's Consent Form (Waiver)", description: 'Consent and waiver form signed by a parent or guardian.', externalUrl: "/assets/forms/10. PARENT'S GUARDIAN'S CONSENT FORM (WAIVER).docx", fileName: "10. PARENT'S GUARDIAN'S CONSENT FORM (WAIVER).docx", sortOrder: 10, isActive: true },
+  { id: 'res11', key: 'culture_manual', kind: 'MANUAL', title: 'Culture and Arts Manual', description: 'Office policies and performer guidelines.', externalUrl: '/assets/manual/CULTURE AND ARTS MANUAL.pdf', fileName: 'CULTURE AND ARTS MANUAL.pdf', sortOrder: 1, isActive: true },
+  { id: 'res12', key: 'membership_cert', kind: 'CERTIFICATE', title: 'Certificate of Membership', description: 'Sample certificate template.', externalUrl: '', fileName: '', sortOrder: 1, isActive: true }
 ];
 
 const settings = {
@@ -665,7 +673,10 @@ async function uploadDocument(req, res, mode) {
 
 add('POST', '/api/documents/upload-pre', (req, res) => uploadDocument(req, res, 'pre'));
 add('POST', '/api/documents/upload-post', (req, res) => uploadDocument(req, res, 'post'));
+add('POST', '/api/documents/upload', (req, res) => uploadDocument(req, res, 'pre'));
+add('POST', '/api/documents/post/upload', (req, res) => uploadDocument(req, res, 'post'));
 add('POST', '/api/documents/:id/replace', (req, res) => uploadDocument(req, res, 'replace'));
+add('PUT', '/api/documents/:id/replace', (req, res) => uploadDocument(req, res, 'replace'));
 
 add('GET', '/api/documents/:id/download', (req, res) => {
   const user = requireAuth(req, res);
@@ -1092,12 +1103,22 @@ const MIME_TYPES = {
   '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.ico': 'image/x-icon',
-  '.pdf': 'application/pdf', '.woff': 'font/woff', '.woff2': 'font/woff2'
+  '.pdf': 'application/pdf', '.woff': 'font/woff', '.woff2': 'font/woff2',
+  '.doc': 'application/msword',
+  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
 };
 
 function serveStatic(pathname, res) {
-  let filePath = path.join(CLIENT_DIR, pathname === '/' ? 'index.html' : pathname);
-  if (!filePath.startsWith(CLIENT_DIR)) return fail(res, 403, 'Forbidden.');
+  const isAsset = pathname.startsWith('/assets/');
+  const baseDir = isAsset ? path.join(ROOT, 'assets') : CLIENT_DIR;
+  let relativePath = isAsset ? pathname.slice('/assets'.length) : pathname;
+  try {
+    relativePath = decodeURIComponent(relativePath);
+  } catch {
+    return fail(res, 400, 'Invalid file path.');
+  }
+  let filePath = path.join(baseDir, relativePath === '/' ? 'index.html' : relativePath);
+  if (!filePath.startsWith(baseDir)) return fail(res, 403, 'Forbidden.');
 
   if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
     if (path.extname(pathname)) return fail(res, 404, 'File not found.');

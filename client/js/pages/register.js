@@ -19,7 +19,7 @@ export function render() {
   <div class="auth-shell auth-shell--register">
     <div class="auth-shell__brand">
       <a class="public-brand public-brand--light" href="/" data-link>
-        <span class="brand-mark brand-mark--light">A</span>
+        <img class="brand-mark brand-mark--image" src="/assets/images/oca-logo.png" alt="Office of Culture and Arts logo" />
         <span><strong>${APP_NAME}</strong><small>Office of Culture and Arts</small></span>
       </a>
     </div>

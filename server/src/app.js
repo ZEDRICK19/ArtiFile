@@ -52,6 +52,7 @@ app.use((req, res, next) => {
 });
 
 app.use(express.static(clientDir, { index: false }));
+app.use('/assets', express.static(path.resolve(__dirname, '../../assets'), { index: false }));
 
 app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api/')) {

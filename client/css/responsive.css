@@ -2,6 +2,7 @@
 
 @media (max-width: 1180px) {
   .feature-grid,
+  .group-grid,
   .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -29,6 +30,11 @@
 
   .hero__visual {
     min-height: 300px;
+  }
+
+  .hero.hero--fullscreen {
+    min-height: 100vh;
+    padding: 150px clamp(20px, 6vw, 64px) 64px;
   }
 
   .auth-shell {
@@ -78,7 +84,31 @@
     flex-wrap: wrap;
   }
 
+  .hero.hero--fullscreen {
+    align-items: flex-start;
+    padding: 190px 20px 64px;
+  }
+
+  .hero.hero--fullscreen h1 {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .hero.hero--fullscreen .hero__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hero.hero--fullscreen .hero__actions .btn {
+    width: 100%;
+  }
+
+  .signin-title__logo {
+    width: 56px;
+    height: 56px;
+  }
+
   .feature-grid,
+  .group-grid,
   .steps {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -117,6 +147,31 @@
 
   .form-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-card .form-grid {
+    padding: 16px 16px 0;
+  }
+
+  .form-card .form-error {
+    margin: 0 16px 14px;
+  }
+
+  .form-card .form-actions {
+    padding: 0 16px 16px;
+  }
+
+  .notification-item {
+    flex-wrap: wrap;
+    padding: 14px 16px;
+  }
+
+  .notification-item__body {
+    flex-basis: calc(100% - 49px);
+  }
+
+  .notification-item > .btn {
+    margin-left: 49px;
   }
 
   .admin-topbar {

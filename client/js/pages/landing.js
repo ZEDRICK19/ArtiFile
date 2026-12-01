@@ -1,42 +1,92 @@
 import { icon } from '../core/ui.js';
 import { CONTACT, APP_NAME } from '../core/constants.js';
 
+const CULTURAL_GROUPS = [
+  {
+    name: 'BatStateU-TNEU Band',
+    description: 'An instrumental music ensemble.',
+    logo: 'band-logo.png'
+  },
+  {
+    name: 'BatStateU Ad Libitum Chorus',
+    description: 'A university choral ensemble.',
+    logo: 'ad-libitum-chorus-logo.png'
+  },
+  {
+    name: 'BatStateU-TNEU Dulaang Batangan',
+    description: 'A theater arts ensemble.',
+    logo: 'dulaang-batangan-logo.png'
+  },
+  {
+    name: 'BatStateU Rondalla',
+    description: 'A rondalla music ensemble.',
+    logo: 'rondalla-logo.png'
+  },
+  {
+    name: 'Diwayanis Dance Theater',
+    description: 'A dance theater ensemble.',
+    logo: 'diwayanis-dance-theater-logo.png'
+  },
+  {
+    name: 'BatStateU-TNEU Indak Yaman Dance Varsity',
+    description: 'A university dance varsity.',
+    logo: 'indak-yaman-dance-varsity-logo.png'
+  },
+  {
+    name: 'Sikha BatStateU-TNEU',
+    description: 'A visual arts group.',
+    logo: 'sikha-logo.png'
+  }
+];
+
 export function render() {
   return `
   <div class="public-shell">
-    <header class="public-header">
+    <header class="public-header public-header--overlay">
       <a class="public-brand" href="/" data-link>
-        <span class="brand-mark">A</span>
+        <img class="brand-mark brand-mark--image" src="/assets/images/oca-logo.png" alt="Office of Culture and Arts logo" />
         <span><strong>${APP_NAME}</strong><small>Office of Culture and Arts</small></span>
       </a>
       <nav class="public-nav">
-        <a href="/#features" data-link>Features</a>
-        <a href="/#workflow" data-link>Workflow</a>
+        <a href="#groups" data-link>Groups</a>
+        <a href="#features" data-link>Features</a>
+        <a href="#workflow" data-link>Workflow</a>
         <a href="/login" data-link>Sign in</a>
         <a class="btn btn--primary btn--sm" href="/register" data-link>Register</a>
       </nav>
     </header>
 
     <main>
-      <section class="hero">
+      <section class="hero hero--fullscreen">
+        <figure class="hero-photo hero-photo--background">
+          <img src="/assets/images/sublian-float.jpg" alt="Office of Culture and Arts Sublian Float" />
+          <figcaption>Office of Culture and Arts Sublian Float</figcaption>
+        </figure>
         <div class="hero__content">
-          <span class="hero__eyebrow">Batangas State University TNEU · Alangilan Campus</span>
-          <h1>Digital Filing and<br />Records Management</h1>
-          <p>ArtiFile centralizes student performer requirements, audition records, and document reviews for the Office of Culture and Arts — secure, organized, and always accessible.</p>
+          <span class="hero__eyebrow">About ArtiFile</span>
+          <h1>ARTIFILE: OFFICE OF CULTURE AND ARTS DIGITAL FILING AND RECORD MANAGEMENT SYSTEM</h1>
+          <p>The main purpose of ArtiFile: Digital Filing and Records Management System is to provide the Office of Culture and Arts with a centralized web-based platform for managing student applicant information, audition requirements, and performer records.</p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="/register" data-link>Get started ${icon('chevronRight', 16)}</a>
             <a class="btn btn--ghost" href="/login" data-link>Sign in to your account</a>
           </div>
           <div class="hero__note">${icon('shield', 16)} <span>Sign in uses your BSU Google Workspace (GSuite) account only.</span></div>
         </div>
-        <div class="hero__visual">
-          <div class="hero-card hero-card--main">
-            <div class="hero-card__top"><span class="avatar">JM</span><div><strong>John Monterey</strong><small>BatStateU Ad Libitum Chorus</small></div></div>
-            <div class="hero-card__row"><span>Pre-Audition Requirements</span><span class="badge badge--success">Accepted</span></div>
-            <div class="hero-card__row"><span>Photocopy of Parent's ID</span><span class="badge badge--warning">Under Review</span></div>
-            <div class="hero-card__row"><span>Performer's Profile</span><span class="badge badge--neutral">Not Submitted</span></div>
-          </div>
-          <div class="hero-card hero-card--float">${icon('checkCircle', 22)}<div><strong>Documents verified</strong><small>Reviewed by Administrative Aide VI</small></div></div>
+      </section>
+
+      <section class="public-section public-section--tint" id="groups">
+        <div class="section-heading">
+          <span class="section-kicker">Our cultural groups</span>
+          <h2>Find your creative community</h2>
+          <p>Explore the cultural groups represented by the Office of Culture and Arts.</p>
+        </div>
+        <div class="group-grid">
+          ${CULTURAL_GROUPS.map((group) => `
+            <article class="group-card">
+              <img class="group-card__logo" src="/assets/images/${group.logo}" alt="${group.name} logo" loading="lazy" />
+              <h3>${group.name}</h3>
+              <p>${group.description}</p>
+            </article>`).join('')}
         </div>
       </section>
 

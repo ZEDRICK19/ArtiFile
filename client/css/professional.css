@@ -917,6 +917,7 @@ textarea {
 .notification-pill__count {
   background: var(--red-600);
   color: var(--white);
+  box-shadow: 0 0 0 2px var(--white);
 }
 
 .viewer-preview {
@@ -937,6 +938,7 @@ textarea {
 
 .notification-item.is-unread {
   border-left-color: var(--red-600);
+  background: #fdfbf8;
 }
 
 .notification-item__icon {

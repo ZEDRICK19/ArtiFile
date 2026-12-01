@@ -2,6 +2,7 @@ import api from '../../core/api.js';
 import {
   icon, escapeHtml, statusBadge, formatDate, formatBytes, toast, loadingState, emptyState, confirmModal
 } from '../../core/ui.js';
+import { renderPerformerProfileSection, mountPerformerProfile } from './performer-profile.js';
 
 export function render() {
   return `
@@ -62,7 +63,25 @@ export async function renderPanel(container, options = {}) {
       </section>`;
   }).join('');
 
+  const performerRequirement = requirements.find(
+    (item) => item.key === 'performer_profile' && item.category === 'POST_AUDITION'
+  );
+  const showPerformerForm = options.category === 'POST_AUDITION'
+    && performerRequirement
+    && !performerRequirement.locked;
+
+  if (showPerformerForm) {
+    container.insertAdjacentHTML('beforeend', renderPerformerProfileSection({ requirement: performerRequirement }));
+  }
+
   bindCards(container);
+
+  if (showPerformerForm) {
+    mountPerformerProfile(container, {
+      requirement: performerRequirement,
+      onSubmitted: () => renderPanel(container, options)
+    });
+  }
 }
 
 function cardHtml(item) {

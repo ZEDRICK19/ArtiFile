@@ -1,6 +1,7 @@
 import api from '../../core/api.js';
 import { icon, escapeHtml, formatDate, emptyState, loadingState } from '../../core/ui.js';
 import { CONTACT } from '../../core/constants.js';
+import { buildMembershipCertificatePdf } from './certificate-pdf.js';
 
 export function render() {
   return `
@@ -33,6 +34,11 @@ function titleFor(tab) {
 }
 
 export async function renderPanel(container, tab) {
+  if (tab === 'certificate') {
+    await renderCertificate(container);
+    return;
+  }
+
   container.innerHTML = loadingState('Loading…');
 
   let resources = { FORM: [], MANUAL: [], CERTIFICATE: [] };
@@ -50,11 +56,6 @@ export async function renderPanel(container, tab) {
     contact = contactResponse.data || {};
   } catch (error) {
     container.innerHTML = emptyState('Unable to load resources', error.message, 'alert');
-    return;
-  }
-
-  if (tab === 'certificate') {
-    container.innerHTML = certificateHtml(resources.CERTIFICATE || []);
     return;
   }
 
@@ -86,19 +87,56 @@ function resourceLink(resource) {
   return `<span class="muted">Available at the OCA office</span>`;
 }
 
-function certificateHtml(items) {
-  if (items.length === 0) {
-    return emptyState('Certificate of Membership', 'Please coordinate with the OCA office to request your certificate.', 'certificate');
+async function renderCertificate(container) {
+  const previousUrl = container.dataset.certificateUrl;
+  if (previousUrl) URL.revokeObjectURL(previousUrl);
+  delete container.dataset.certificateUrl;
+  container.innerHTML = loadingState('Loading certificate…');
+
+  try {
+    const response = await api.get('/student/dashboard');
+    const data = response.data || {};
+    const application = data.application || {};
+    if (application.status !== 'ACCEPTED') {
+      container.innerHTML = emptyState(
+        'Certificate not available yet',
+        'Your Certificate of Membership will be generated after the administrator approves your audition application.',
+        'certificate'
+      );
+      return;
+    }
+
+    const profile = data.profile || {};
+    const pdf = await buildMembershipCertificatePdf({ application, profile });
+    const url = URL.createObjectURL(pdf);
+    const name = String(profile.fullName || 'student')
+      .trim()
+      .replace(/[^a-z0-9]+/gi, '-')
+      .replace(/^-|-$/g, '') || 'student';
+    const downloadName = `Certificate-of-Membership-${name}.pdf`;
+
+    container.dataset.certificateUrl = url;
+    container.innerHTML = certificateHtml(url, downloadName);
+  } catch (error) {
+    container.innerHTML = emptyState('Unable to generate certificate', error.message, 'alert');
   }
+}
+
+function certificateHtml(url, downloadName) {
   return `
-  <div class="resource-grid">
-    ${items.map((item) => `
-      <article class="resource-card">
-        <span class="resource-card__icon">${icon('certificate', 24)}</span>
-        <h3>${escapeHtml(item.title)}</h3>
-        <p>${escapeHtml(item.description || 'Official Certificate of Membership issued by the Office of Culture and Arts.')}</p>
-        <div class="resource-card__actions">${resourceLink(item)}</div>
-      </article>`).join('')}
+  <div class="card">
+    <div class="card__header">
+      <div>
+        <h2>Certificate of Membership</h2>
+        <p>Generated from the official form after your application is approved.</p>
+      </div>
+      <a class="btn btn--primary btn--sm" href="${escapeHtml(url)}" download="${escapeHtml(downloadName)}">
+        ${icon('download', 16)} Download PDF
+      </a>
+    </div>
+    <div class="certificate-preview-wrap">
+      <iframe class="certificate-preview" src="${escapeHtml(url)}#view=FitH" title="Certificate of Membership preview"></iframe>
+    </div>
   </div>`;
 }
 

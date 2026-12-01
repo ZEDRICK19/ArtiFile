@@ -331,14 +331,14 @@ async function updateApplicantStatus(req, res) {
   if (data.status === 'ACCEPTED') {
     await notify(student.userId, {
       title: 'Application accepted',
-      message: 'Your application has been ACCEPTED. Your post-audition requirement (Performer’s Profile) is now unlocked.',
+      message: 'Your application has been ACCEPTED. Your Certificate of Membership is available in the Certificate tab, and your post-audition requirement is now unlocked.',
       type: 'POST_AUDITION_UNLOCKED',
-      link: '/student/requirements?category=POST_AUDITION'
+      link: '/student?tab=certificate'
     });
     await sendMail({
       to: student.user.email,
       subject: 'ArtiFile: Your application has been accepted',
-      text: `Hello ${student.fullName}, your ArtiFile application has been ACCEPTED. You may now log in and submit your Performer's Profile under Post-Audition Requirements.`
+      text: `Hello ${student.fullName}, your ArtiFile application has been ACCEPTED. Your Certificate of Membership is available in the Certificate tab, and you may now submit your Performer's Profile under Post-Audition Requirements.`
     });
   } else if (data.status === 'REJECTED') {
     await notify(student.userId, {

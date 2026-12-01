@@ -29,7 +29,7 @@ export function render() {
   <div class="student-dashboard">
     <header class="student-topbar">
       <a class="public-brand public-brand--light" href="/student" data-link>
-        <span class="brand-mark brand-mark--light">A</span>
+        <img class="brand-mark brand-mark--image" src="/assets/images/oca-logo.png" alt="Office of Culture and Arts logo" />
         <span><strong>ArtiFile</strong><small>OCA Records System</small></span>
       </a>
       <div class="student-topbar__actions">

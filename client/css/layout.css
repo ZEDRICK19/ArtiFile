@@ -102,6 +102,145 @@
   min-height: 360px;
 }
 
+.hero-photo {
+  position: relative;
+  width: min(100%, 560px);
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--dirty-white);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-photo::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(43, 23, 27, 0.75));
+  content: "";
+}
+
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-photo figcaption {
+  position: absolute;
+  z-index: 1;
+  right: 18px;
+  bottom: 14px;
+  left: 18px;
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.hero.hero--fullscreen {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 140px clamp(20px, 8vw, 112px) 72px;
+  background: #241015;
+}
+
+.hero-photo.hero-photo--background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.hero-photo--background::after {
+  inset: 0;
+  background: linear-gradient(90deg, rgba(25, 8, 12, 0.86) 0%, rgba(25, 8, 12, 0.68) 52%, rgba(25, 8, 12, 0.36) 100%);
+}
+
+.hero.hero--fullscreen .hero__content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 920px);
+  max-width: none;
+}
+
+.hero.hero--fullscreen .hero__eyebrow {
+  color: white;
+  background: rgba(25, 8, 12, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.hero.hero--fullscreen h1 {
+  max-width: 900px;
+  margin-bottom: 20px;
+  color: white;
+  font-size: clamp(2.2rem, 5vw, 4.3rem);
+  line-height: 1.12;
+}
+
+.hero.hero--fullscreen p {
+  max-width: 860px;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+}
+
+.hero.hero--fullscreen .hero__note {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.public-header.public-header--overlay {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  background: rgba(25, 8, 12, 0.34);
+  border-bottom-color: rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+}
+
+.public-header--overlay .public-brand,
+.public-header--overlay .public-nav a {
+  color: white;
+}
+
+.public-header--overlay .public-brand small {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.public-header--overlay .public-nav a:hover {
+  color: white;
+}
+
+.signin-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.signin-title__logo {
+  flex: 0 0 auto;
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+}
+
+.auth-card .signin-title h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 1.8rem);
+}
+
+.signin-title .auth-card__kicker {
+  margin-bottom: 3px;
+}
+
 .hero-card {
   background: white;
   border-radius: var(--radius-lg);
@@ -193,6 +332,41 @@
   gap: 18px;
   max-width: 1240px;
   margin: 0 auto;
+}
+
+.group-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.group-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: white;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.group-card__logo {
+  display: block;
+  width: 116px;
+  height: 116px;
+  margin: 0 auto 16px;
+  object-fit: contain;
+}
+
+.group-card h3 {
+  margin-bottom: 6px;
+  font-size: 1rem;
+}
+
+.group-card p {
+  font-size: 0.88rem;
 }
 
 .feature-card {
@@ -506,6 +680,7 @@
   position: sticky;
   top: 0;
   height: 100vh;
+  overflow: hidden;
 }
 
 .admin-sidebar__brand {
@@ -535,6 +710,25 @@
   padding: 18px 12px;
   display: grid;
   gap: 5px;
+  flex: 1 1 auto;
+  align-content: start;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.32) transparent;
+}
+
+.admin-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.admin-nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+}
+
+.admin-nav::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .admin-nav__item {
@@ -565,8 +759,9 @@
 }
 
 .admin-sidebar__footer {
-  margin-top: auto;
-  padding: 16px 12px 20px;
+  margin-top: 0;
+  flex-shrink: 0;
+  padding: 16px 12px 22px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 

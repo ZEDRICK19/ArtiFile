@@ -236,9 +236,8 @@ export function adminShell({ title, subtitle = '', active = '', content = '', ac
   const nav = ADMIN_NAV.map((group) => {
     const items = group.items.map((item) => {
       const isActive = active === item.path
-        || (item.path === '/admin/applicants' && active.startsWith('/admin/applicants'))
-        || (item.path === '/admin/documents' && active.startsWith('/admin/documents'))
-        || (item.path === '/admin/events' && active.startsWith('/admin/events'));
+        || (item.path === '/admin/applicants' && active.startsWith('/admin/applicants/'))
+        || (item.path === '/admin/documents' && active.startsWith('/admin/documents/'));
       return `<a class="admin-nav__item ${isActive ? 'is-active' : ''}" href="${item.path}" ${isActive ? 'aria-current="page"' : ''} data-link>${icon(item.icon, 18)}<span>${escapeHtml(item.label)}</span></a>`;
     }).join('');
     return `<div class="admin-nav__group"><span class="admin-nav__label">${escapeHtml(group.section)}</span>${items}</div>`;
@@ -250,7 +249,7 @@ export function adminShell({ title, subtitle = '', active = '', content = '', ac
   <div class="admin-layout">
     <aside class="admin-sidebar" id="admin-sidebar">
       <div class="admin-sidebar__brand">
-        <span class="brand-mark">A</span>
+        <img class="brand-mark brand-mark--image" src="/assets/images/oca-logo.png" alt="Office of Culture and Arts logo" />
         <div><strong>ArtiFile</strong><small>OCA Records System</small></div>
       </div>
       <nav class="admin-nav">${nav}</nav>

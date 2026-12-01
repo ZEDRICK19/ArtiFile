@@ -99,6 +99,7 @@ button { cursor: pointer; }
   background: var(--maroon-700); color: var(--white);
   display: grid; place-content: center;
   font-size: 1.6rem; font-weight: 800;
+  object-fit: cover;
 }
 
 .btn {
@@ -188,6 +189,16 @@ textarea { resize: vertical; }
   background: var(--maroon-700); color: var(--white); font-weight: 800; font-size: 1.25rem; flex-shrink: 0;
 }
 .brand-mark--light { background: rgba(255,255,255,.18); }
+.brand-mark--image {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+}
+.admin-sidebar .brand-mark.brand-mark--image { background: transparent; box-shadow: none; }
 
 .public-brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); }
 .public-brand strong { display: block; font-size: 1.05rem; line-height: 1.1; }

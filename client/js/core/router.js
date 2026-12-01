@@ -1,5 +1,3 @@
-import { institutionStrip } from './ui.js';
-
 const routes = [];
 let guard = null;
 let fallback = null;
@@ -90,16 +88,16 @@ export async function render() {
     const app = document.getElementById('app');
 
     if (!allowed || !matched) {
-      app.innerHTML = institutionStrip() + (fallback
+      app.innerHTML = fallback
         ? await fallback({ path: url.pathname, query })
-        : '<div class="state state--empty"><h3>Page not found</h3></div>');
+        : '<div class="state state--empty"><h3>Page not found</h3></div>';
       bindGlobalLinks(app);
       return;
     }
 
     const handler = matched.handler;
     const renderFn = typeof handler === 'function' ? handler : handler.render;
-    app.innerHTML = institutionStrip() + (await renderFn({ params, query, path: url.pathname }));
+    app.innerHTML = await renderFn({ params, query, path: url.pathname });
     bindGlobalLinks(app);
 
     if (handler && typeof handler.mount === 'function') {

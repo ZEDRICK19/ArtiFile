@@ -28,7 +28,9 @@ export const FORMS_LIST = [
   'Culture and Arts Property Borrowing Form',
   'Request for Culture and Arts Presentation/Intermission Form',
   "Trainer's evaluation Form",
-  'Audience evaluation Form'
+  'Audience evaluation Form',
+  "Performer's Profile Form",
+  "Parent's Guardian's Consent Form (Waiver)"
 ];
 
 export const REQUIREMENT_TITLES = {

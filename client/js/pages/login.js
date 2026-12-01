@@ -9,15 +9,20 @@ export function render() {
   <div class="auth-shell auth-shell--login">
     <div class="auth-shell__brand">
       <a class="public-brand public-brand--light" href="/" data-link>
-        <span class="brand-mark brand-mark--light">A</span>
+        <img class="brand-mark brand-mark--image" src="/assets/images/oca-logo.png" alt="Office of Culture and Arts logo" />
         <span><strong>${APP_NAME}</strong><small>Office of Culture and Arts</small></span>
       </a>
     </div>
 
     <div class="auth-shell__panel">
       <div class="auth-card">
-        <span class="auth-card__kicker">Welcome back</span>
-        <h1>Sign in to ArtiFile</h1>
+        <div class="signin-title">
+          <img class="signin-title__logo" src="/assets/images/oca-logo.png" alt="Office of Culture and Arts logo" />
+          <div>
+            <span class="auth-card__kicker">Welcome back</span>
+            <h1>Sign in to ArtiFile</h1>
+          </div>
+        </div>
         <p class="auth-card__subtitle">Use your Batangas State University GSuite account.</p>
 
         <div class="alert alert--info" id="gsuite-alert">

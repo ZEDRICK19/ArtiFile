@@ -45,6 +45,7 @@ function filterHtml() {
   return `
   <div class="filter-bar">
     <div class="search-box">${icon('search', 17)}<input type="search" id="f-search" placeholder="Search name, email, or SR-CODE" value="${escapeHtml(filters.search)}" /></div>
+    <button class="btn btn--primary btn--sm" id="f-search-btn" type="button">${icon('search', 15)} Search</button>
     <select id="f-status"><option value="">All statuses</option>${APPLICATION_STATUSES.map((status) => `<option value="${status}" ${filters.status === status ? 'selected' : ''}>${escapeHtml(status.replace('_', ' '))}</option>`).join('')}</select>
     <select id="f-year"><option value="">All year levels</option>${YEAR_LEVELS.map((level) => `<option value="${level}" ${filters.yearLevel === level ? 'selected' : ''}>${level}</option>`).join('')}</select>
     <select id="f-group"><option value="">All cultural groups</option>${groupOptions}</select>
@@ -131,17 +132,24 @@ function bindFilters() {
   bind('f-dir', 'sortDir');
 
   const search = document.getElementById('f-search');
+  const searchButton = document.getElementById('f-search-btn');
+  const runSearch = () => {
+    if (!search) return;
+    filters.search = search.value.trim();
+    filters.page = 1;
+    loadApplicants();
+  };
+
   if (search) {
-    let timer;
-    search.addEventListener('input', () => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        filters.search = search.value.trim();
-        filters.page = 1;
-        loadApplicants();
-      }, 350);
+    search.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        runSearch();
+      }
     });
   }
+
+  if (searchButton) searchButton.addEventListener('click', runSearch);
 }
 
 function bindTable() {

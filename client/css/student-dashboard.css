@@ -365,6 +365,21 @@
   margin-top: 16px;
 }
 
+.certificate-preview-wrap {
+  padding: 16px;
+}
+
+.certificate-preview {
+  display: block;
+  width: 100%;
+  height: 72vh;
+  max-height: 860px;
+  min-height: 520px;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius);
+  background: white;
+}
+
 .form-list {
   display: grid;
 }
@@ -389,6 +404,21 @@
   color: var(--maroon-700);
   font-weight: 800;
   font-size: 0.84rem;
+}
+
+/* Edit profile form spacing */
+
+.form-card .form-grid {
+  padding: 20px 20px 0;
+}
+
+.form-card .form-error {
+  margin: 0 20px 14px;
+}
+
+.form-card .form-actions {
+  padding: 0 20px 20px;
+  margin-top: 2px;
 }
 
 .event-card {
@@ -454,4 +484,242 @@
 .contact-card strong {
   font-size: 0.94rem;
   overflow-wrap: anywhere;
+}
+
+/* Performer's Profile form (Post-Audition) */
+
+.performer-form {
+  margin-top: 22px;
+  overflow: hidden;
+}
+
+.performer-form .card__header {
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.performer-form .card__header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.performer-form__body {
+  padding: 20px 20px 4px;
+}
+
+.performer-form__section {
+  margin-bottom: 24px;
+}
+
+.performer-form__section-title {
+  font-size: 0.98rem;
+  color: var(--maroon-700);
+  margin-bottom: 6px;
+}
+
+.performer-form__section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.performer-form__section-head .performer-form__section-title {
+  margin-bottom: 2px;
+}
+
+.performer-form__hint {
+  color: var(--slate-500);
+  font-size: 0.83rem;
+  margin-bottom: 8px;
+}
+
+.performer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px;
+  gap: 22px;
+  margin-bottom: 25px;
+}
+
+.performer-types {
+  display: grid;
+  gap: 9px;
+}
+
+.performer-type {
+  display: grid;
+  grid-template-columns: 18px 105px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--slate-200);
+  border-radius: 9px;
+  background: white;
+}
+
+.performer-type input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--maroon-600);
+  margin: 0;
+}
+
+.performer-type__name {
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.performer-type input[type="text"] {
+  padding: 7px 10px;
+  font-size: 0.87rem;
+}
+
+.performer-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.performer-photo__box {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border: 1px dashed var(--slate-300);
+  border-radius: 10px;
+  background: var(--dirty-white);
+  color: var(--slate-500);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.performer-photo__box:hover {
+  border-color: var(--maroon-500);
+  color: var(--maroon-700);
+}
+
+.performer-photo__box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.performer-photo__box span {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+}
+
+.performer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 18px;
+}
+
+.performer-grid .field {
+  margin-bottom: 13px;
+}
+
+.performer-grid--signature {
+  margin-top: 14px;
+}
+
+.performer-rows {
+  display: grid;
+  gap: 7px;
+}
+
+.performer-row {
+  display: grid;
+  gap: 9px;
+  align-items: end;
+  padding: 10px 11px;
+  border: 1px solid var(--dirty-white-strong);
+  border-radius: 9px;
+  background: var(--dirty-white);
+}
+
+.performer-row--achievement {
+  grid-template-columns: 118px minmax(0, 1.5fr) 132px 96px 34px;
+}
+
+.performer-row--affiliation {
+  grid-template-columns: 135px minmax(0, 1fr) 120px 34px;
+}
+
+.performer-row .field {
+  margin-bottom: 0;
+}
+
+.performer-row .field__label {
+  font-size: 0.75rem;
+}
+
+.performer-row input,
+.performer-row select {
+  padding: 7px 9px;
+  font-size: 0.86rem;
+}
+
+.performer-row__remove {
+  margin-bottom: 2px;
+  color: var(--danger, #b42318);
+}
+
+.performer-form__certification > p {
+  font-size: 0.88rem;
+  color: var(--slate-600);
+}
+
+.performer-form__error {
+  margin: 0 20px 12px;
+}
+
+.performer-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 4px 20px 20px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+  .performer-top {
+    grid-template-columns: 1fr;
+  }
+
+  .performer-photo {
+    align-items: flex-start;
+  }
+
+  .performer-type {
+    grid-template-columns: 18px minmax(0, 1fr);
+  }
+
+  .performer-type input[type="text"] {
+    grid-column: 1 / -1;
+  }
+
+  .performer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .performer-row--achievement,
+  .performer-row--affiliation {
+    grid-template-columns: 1fr;
+  }
+
+  .performer-row__remove {
+    justify-self: end;
+  }
+
+  .performer-form__section-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
